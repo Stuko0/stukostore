@@ -30,7 +30,8 @@ const csp = [
   "form-action 'self'",
   "object-src 'none'",
 ].join('; ');
----
+
+import Analytics from "../components/Analytics.astro";---
 
 <!doctype html>
 <html lang="es-BO">
@@ -50,6 +51,7 @@ const csp = [
     <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
     <link rel="preload" href={`${base}fonts/jost-600.woff2`} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={`${base}fonts/lato-400.woff2`} as="font" type="font/woff2" crossorigin />
+    <Analytics />
   </head>
   <body>
     <a class="skip" href="#contenido">Saltar al contenido</a>

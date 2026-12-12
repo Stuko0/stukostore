@@ -27,7 +27,8 @@ const themeStyle = [
   `--brand-bar-fg:${tenant.theme.barFg}`,
   `--brand-accent:${tenant.theme.accent}`,
 ].join(';');
----
+
+import Analytics from "../components/Analytics.astro";---
 
 <!doctype html>
 <html lang="es-BO" style={themeStyle}>
@@ -45,6 +46,7 @@ const themeStyle = [
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="/fonts/jost-600.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/lato-400.woff2" as="font" type="font/woff2" crossorigin />
+    <Analytics />
   </head>
   <body>
     <a class="skip" href="#contenido">Saltar al contenido</a>
