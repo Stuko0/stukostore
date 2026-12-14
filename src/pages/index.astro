@@ -1,259 +1,89 @@
 ---
 import Base from '../layouts/Base.astro';
-import TierDemo from '../components/TierDemo.tsx';
-import { TIERS } from '../lib/tiers';
+import { PRODUCTS } from '../data/products';
+
+const description =
+  'Portal de software de Stuko: ventas e-commerce, gestión de clínicas, plataforma para gimnasios y Alice Agent. Productos propios listos para usar.';
+const origin = 'https://store.stuko.dev';
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Software de Stuko',
+  url: `${origin}/`,
+  itemListElement: PRODUCTS.map((product, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: product.name,
+    description: product.description,
+    url: product.href.startsWith('/') ? `${origin}${product.href}` : product.href,
+  })),
+};
 ---
 
 <Base
-  title="StukoStore — ecommerce por suscripción para tiendas bolivianas"
-  description="StukoStore convierte el catálogo de tu tienda en un ecommerce con inventario, pedidos, pagos y automatizaciones. Cuatro planes en bolivianos."
+  title="Stuko Software — Portal de productos"
+  description={description}
 >
   <section class="shell hero">
-    <p class="eyebrow">Ecommerce por suscripción · Cochabamba</p>
-    <h1 class="wm">StukoStore</h1>
-    <div class="hero__row">
-      <p class="hero__lede">
-        El sistema que reemplaza tu página de Google Sites. Catálogo, inventario,
-        pedidos, pagos y automatizaciones en una sola tienda, sin depender de
-        mensajes sueltos por WhatsApp.
-      </p>
-      <div class="hero__actions">
-        <a class="btn btn--primary" href="#planes">Ver planes <span aria-hidden="true">→</span></a>
-        <a class="ghost" href={`${import.meta.env.BASE_URL}demo/`}>
-          Entrar a la demo <span aria-hidden="true">→</span>
-        </a>
-      </div>
+    <p class="eyebrow">Software propio · Cochabamba, Bolivia</p>
+    <h1 class="wm">Herramientas para operar y vender</h1>
+    <p class="hero__lede">
+      Un solo lugar para conocer, probar y adquirir los sistemas que construyo:
+      tienda online, gestión clínica, plataforma para gimnasios y mi agente de IA.
+    </p>
+    <div class="hero__actions">
+      <a class="btn btn--primary" href="#productos">Ver productos <span aria-hidden="true">→</span></a>
+      <a class="ghost" href="https://stuko.dev" rel="noopener noreferrer">Sobre mí <span aria-hidden="true">→</span></a>
     </div>
   </section>
 
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee__track">
-      {
-        [0, 1, 2, 3].map(() => (
-          <>
-            <span>Catálogo real</span>
-            <span>Inventario por sucursal</span>
-            <span>Pedidos con estados</span>
-            <span>Facturación en bolivianos</span>
-          </>
-        ))
-      }
-    </div>
-  </div>
-
-  <section class="section shell" id="producto">
-    <div class="section__head reveal">
-      <h2 class="h2">Lo que una página de Sites no resuelve</h2>
-      <p class="caption">Medido sobre una tienda real en Google Sites.</p>
-    </div>
-    <div class="grid-3">
-      <article class="card-surface reveal">
-        <p class="eyebrow">01 — Cobro</p>
-        <p class="stat">0</p>
-        <h3 class="h3">botones de compra</h3>
-        <p class="card-text">
-          Ocho productos publicados, ningún enlace, ningún carrito, ningún botón.
-          El recorrido del cliente termina en el precio. StukoStore cierra la
-          venta con carrito, checkout y confirmación.
-        </p>
-      </article>
-      <article class="card-surface reveal" style="transition-delay: 90ms">
-        <p class="eyebrow">02 — Gestión</p>
-        <p class="stat">0</p>
-        <h3 class="h3">inventario y pedidos</h3>
-        <p class="card-text">
-          Sin stock, sin estados, sin historial: cada venta se administra a mano.
-          StukoStore lleva inventario por variante, pedidos con estados y
-          comprobantes.
-        </p>
-      </article>
-      <article class="card-surface reveal" style="transition-delay: 180ms">
-        <p class="eyebrow">03 — Peso</p>
-        <p class="stat">8,5</p>
-        <h3 class="h3">MB de imágenes</h3>
-        <p class="card-text">
-          Para 127 palabras de contenido, con el aviso de envío a 1,33:1 de
-          contraste. StukoStore comprime, precarga y mantiene el texto legible.
-        </p>
-      </article>
-    </div>
-  </section>
-
-  <section class="section section--cream">
+  <section class="section section--cream" id="productos">
     <div class="shell">
-      <div class="section__head reveal">
-        <h2 class="h2">Tres ejes, un solo sistema</h2>
-        <p class="caption">Lo que cambia según el plan que elijas.</p>
+      <div class="section__head">
+        <h2 class="h2">Catálogo</h2>
+        <p class="caption">Cada producto con su propia web, demo o repositorio.</p>
       </div>
-      <div class="grid-3">
-        <article class="card-surface reveal">
-          <h3 class="h3">Gestión</h3>
-          <ul class="list">
-            <li>Productos con variantes y SKU</li>
-            <li>Stock por sucursal</li>
-            <li>Pedidos con estados y devoluciones</li>
-            <li>Equipo con roles y permisos</li>
-            <li>Clientes con historial de compra</li>
-          </ul>
-        </article>
-        <article class="card-surface reveal" style="transition-delay: 90ms">
-          <h3 class="h3">Personalización</h3>
-          <ul class="list">
-            <li>Editor de tema en vivo</li>
-            <li>Bloques de portada</li>
-            <li>Dominio propio</li>
-            <li>Contraste validado en cada cambio</li>
-            <li>CSS propio en el plan alto</li>
-          </ul>
-        </article>
-        <article class="card-surface reveal" style="transition-delay: 180ms">
-          <h3 class="h3">Automatización</h3>
-          <ul class="list">
-            <li>Aviso de stock bajo</li>
-            <li>Recuperación de carrito</li>
-            <li>Notificaciones de pedido</li>
-            <li>Reportes por periodo y ciudad</li>
-            <li>Webhooks y API</li>
-          </ul>
-        </article>
+      <div class="grid-2">
+        {
+          PRODUCTS.map((product) => (
+            <article class="card-surface product">
+              <p class="eyebrow">{product.category} · {product.status}</p>
+              <h3 class="h3">{product.name}</h3>
+              <p class="card-text">{product.description}</p>
+              <p class="product__meta">
+                {product.price ? <span>{product.price}</span> : null}
+                <a href={product.href} rel={product.href.startsWith('http') ? 'noopener noreferrer' : undefined}>
+                  Abrir producto <span aria-hidden="true">→</span>
+                </a>
+                {product.repo ? (
+                  <a href={product.repo} rel="noopener noreferrer">Código</a>
+                ) : null}
+              </p>
+            </article>
+          ))
+        }
       </div>
     </div>
   </section>
 
-  <section class="section shell" id="planes">
-    <div class="section__head reveal">
-      <h2 class="h2">Cuatro planes, un selector</h2>
-      <p class="caption">
-        Referencia: sueldo mínimo nacional 3.300 Bs. El plan más alto equivale al
-        30 % de un sueldo.
-      </p>
+  <section class="section shell" id="contacto">
+    <div class="section__head">
+      <h2 class="h2">¿Necesitas algo a medida?</h2>
+      <p class="caption">Trabajo con equipos pequeños y negocios que necesitan operar mejor, no más hojas de cálculo.</p>
     </div>
-
-    <div class="prices">
-      {
-        TIERS.map((t, i) => (
-          <article class="price reveal" style={`transition-delay: ${i * 70}ms`}>
-            <p class="eyebrow">{t.name}</p>
-            <p class="price__amount">
-              Bs. {t.bob}
-              <span class="caption"> / mes</span>
-            </p>
-            <p class="caption">≈ USD {t.usd}</p>
-            <p class="price__pitch">{t.pitch}</p>
-            <p class="caption">{t.forWho}</p>
-          </article>
-        ))
-      }
-    </div>
-
-    <div class="demo">
-      <TierDemo client:load variant="compact" />
-    </div>
+    <p><a class="btn btn--primary" href="https://stuko.dev/en/" rel="noopener noreferrer">Contacto y portfolio <span aria-hidden="true">→</span></a></p>
   </section>
+
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
   <style>
-    .hero {
-      padding: var(--s-72) 0 var(--s-56);
-    }
-
-    .hero .eyebrow {
-      margin-bottom: var(--s-16);
-    }
-
-    .hero__row {
-      display: grid;
-      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
-      gap: var(--s-40);
-      align-items: end;
-      margin-top: var(--s-32);
-    }
-
-    .hero__lede {
-      font-size: var(--t-lead);
-      line-height: 1.5;
-      max-width: 46ch;
-      color: var(--c-ink-soft);
-    }
-
-    .hero__actions {
-      display: flex;
-      gap: var(--s-12);
-      flex-wrap: wrap;
-      justify-content: flex-end;
-    }
-
-    .stat {
-      font-family: var(--f-heading);
-      font-size: var(--t-h1);
-      font-weight: var(--w-semibold);
-      line-height: 1;
-      margin: var(--s-12) 0 var(--s-8);
-    }
-
-    .card-text {
-      margin-top: var(--s-12);
-      color: var(--c-ink-soft);
-    }
-
-    .list {
-      margin-top: var(--s-16);
-      display: grid;
-      gap: 0;
-      font-size: var(--t-body);
-    }
-
-    .list li {
-      padding: var(--s-12) 0;
-      border-bottom: 1px solid var(--c-hairline);
-    }
-
-    .prices {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: var(--s-16);
-      margin-bottom: var(--s-32);
-    }
-
-    .price {
-      border: 1px solid var(--c-hairline);
-      border-radius: var(--r-lg);
-      padding: var(--s-24);
-      display: flex;
-      flex-direction: column;
-      gap: var(--s-8);
-      background: var(--c-neutral);
-    }
-
-    .price__amount {
-      font-family: var(--f-heading);
-      font-size: var(--t-h3);
-      font-weight: var(--w-semibold);
-      line-height: 1.1;
-    }
-
-    .price__amount .caption {
-      font-family: var(--f-body);
-      font-weight: var(--w-regular);
-    }
-
-    .price__pitch {
-      font-size: var(--t-caption);
-      line-height: 1.5;
-    }
-
-    .demo {
-      margin-top: var(--s-32);
-    }
-
-    @media (max-width: 900px) {
-      .hero__row,
-      .prices {
-        grid-template-columns: 1fr;
-      }
-
-      .hero__actions {
-        justify-content: flex-start;
-      }
-    }
+    .hero { padding: var(--s-72) 0 var(--s-56); }
+    .hero .eyebrow { margin-bottom: var(--s-16); }
+    .hero__lede { font-size: var(--t-lead); line-height: 1.5; max-width: 62ch; color: var(--c-ink-soft); margin-bottom: var(--s-24); }
+    .hero__actions { display: flex; gap: var(--s-12); flex-wrap: wrap; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-16); }
+    .product { display: flex; flex-direction: column; gap: var(--s-8); }
+    .product__meta { display: flex; gap: var(--s-16); flex-wrap: wrap; font-size: var(--t-caption); margin-top: auto; padding-top: var(--s-12); }
+    @media (max-width: 800px) { .grid-2 { grid-template-columns: 1fr; } }
   </style>
 </Base>
